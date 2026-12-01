@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShuAesir | Chatbot Creator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Language -->
+    <div class="lang-toggle">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="es">ES</button>
+    </div>
+
+    <!-- Intro -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="glitch" data-text="ShuAesir">ShuAesir</h1>
+            <p class="subtitle" data-en="Author and dev." data-es="Autor y desarrollador.">
+                Author and dev.
+            </p>
+            <p class="bio" data-en="I began writing as a hobby and well, now I am here. Learning new things everyday." 
+               data-es="Comencé a escribir como pasatiempo y bueno, ahora estoy aquí. Aprendiendo cosas nuevas cada día.">
+                I began writing as a hobby and well, now I am here. Learning new things everyday.
+            </p>
+        </div>
+    </section>
+
+    <!-- Universe Description -->
+    <section class="universes">
+        <div class="container">
+            <h2 data-en="My universes:" data-es="Mis universos:">My universes:</h2>
+            
+            <div class="universe-card">
+                <h3>IGR / RGI</h3>
+                <p data-en="Alternative versions of existing worlds." 
+                   data-es="Versiones alternativas de mundos existentes.">
+                    Alternative versions of existing worlds.
+                </p>
+            </div>
+
+            <div class="universe-card">
+                <h3>Mireah</h3>
+                <p data-en="My medieval fantasy setting existing within the IGR universe." 
+                   data-es="Mi ambientación de fantasía medieval que existe dentro del universo IGR.">
+                    My medieval fantasy setting existing within the IGR universe.
+                </p>
+            </div>
+
+            <p class="note" data-en="Any other cards outside of this are usually regular content." 
+               data-es="Cualquier otra tarjeta fuera de esto suele ser contenido regular.">
+                Any other cards outside of this are usually regular content.
+            </p>
+        </div>
+    </section>
+
+    <!-- Chatbot Gallery -->
+    <section class="gallery">
+        <div class="container">
+            <h2 data-en="Chatbots" data-es="Chatbots">Chatbots</h2>
+            
+            <div class="bot-grid">
+                <!-- Mireah Bot -->
+                <div class="bot-card">
+                    <div class="bot-image">
+                        <img src="images/mireah.png" alt="Mireah">
+                    </div>
+                    <h3>Mireah</h3>
+                    <p class="bot-desc" data-en="Medieval fantasy character from the IGR universe." 
+                       data-es="Personaje de fantasía medieval del universo IGR.">
+                        Medieval fantasy character from the IGR universe.
+                    </p>
+                    <button class="download-btn" data-en="Download Card" data-es="Descargar Tarjeta">Download Card</button>
+                </div>
+
+                <!-- Add more bot cards here as needed -->
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
