@@ -1,21 +1,60 @@
 /* ===========================
-   LANGUAGE SWITCHING SYSTEM
+   SIDEBAR MENU
    =========================== */
 
-// Get all language buttons
-const langButtons = document.querySelectorAll('.lang-btn');
+const menuToggle = document.querySelector('.menu-toggle');
+const sidebar = document.querySelector('.sidebar');
+const sidebarOverlay = document.querySelector('.sidebar-overlay');
+const closeMenu = document.querySelector('.close-menu');
+const menuLinks = document.querySelectorAll('.menu-links a');
 
-// Get all elements that have translations (data-en and data-es attributes)
+// Open menu
+menuToggle.addEventListener('click', () => {
+    sidebar.classList.add('active');
+    sidebarOverlay.classList.add('active');
+    menuToggle.classList.add('active');
+    document.body.style.overflow = 'hidden'; // Prevent scrolling when menu open
+});
+
+// Close menu function
+function closeSidebar() {
+    sidebar.classList.remove('active');
+    sidebarOverlay.classList.remove('active');
+    menuToggle.classList.remove('active');
+    document.body.style.overflow = ''; // Re-enable scrolling
+}
+
+// Close menu when clicking X button
+closeMenu.addEventListener('click', closeSidebar);
+
+// Close menu when clicking overlay
+sidebarOverlay.addEventListener('click', closeSidebar);
+
+// Close menu when clicking a link
+menuLinks.forEach(link => {
+    link.addEventListener('click', closeSidebar);
+});
+
+// Close menu with Escape key
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sidebar.classList.contains('active')) {
+        closeSidebar();
+    }
+});
+
+
+/* ===========================
+   LANGUAGE SWITCHING
+   =========================== */
+
+const langSelect = document.querySelector('.lang-select');
 const translatedElements = document.querySelectorAll('[data-en]');
-
-// Store current language (default is English)
 let currentLang = 'en';
 
 // Detect browser language on first visit
 function detectBrowserLanguage() {
-    const browserLang = navigator.language || navigator.userLanguage; // Gets browser language
+    const browserLang = navigator.language || navigator.userLanguage;
     
-    // If browser is set to Spanish, switch to Spanish
     if (browserLang.startsWith('es')) {
         currentLang = 'es';
         switchLanguage('es');
@@ -26,50 +65,37 @@ function detectBrowserLanguage() {
 function switchLanguage(lang) {
     currentLang = lang;
     
-    // Loop through all translated elements
+    // Update all translated elements
     translatedElements.forEach(element => {
-        // Get the translation from the data attribute
         const translation = element.getAttribute(`data-${lang}`);
-        
-        // If translation exists, update the text
         if (translation) {
             element.textContent = translation;
         }
     });
     
-    // Update active button styling
-    langButtons.forEach(btn => {
-        if (btn.getAttribute('data-lang') === lang) {
-            btn.classList.add('active'); // Add active class
-        } else {
-            btn.classList.remove('active'); // Remove active class
-        }
-    });
+    // Update dropdown selection
+    langSelect.value = lang;
     
-    // Save preference to browser storage
+    // Save preference
     localStorage.setItem('preferredLang', lang);
 }
 
-// Add click event to each language button
-langButtons.forEach(button => {
-    button.addEventListener('click', () => {
-        const lang = button.getAttribute('data-lang'); // Get language code from button
-        switchLanguage(lang);
-    });
+// Language selector change event
+langSelect.addEventListener('change', (e) => {
+    switchLanguage(e.target.value);
 });
 
-// Check if user has a saved language preference
+// Load saved language or auto-detect
 function loadSavedLanguage() {
     const savedLang = localStorage.getItem('preferredLang');
     
     if (savedLang) {
-        switchLanguage(savedLang); // Use saved preference
+        switchLanguage(savedLang);
     } else {
-        detectBrowserLanguage(); // Otherwise detect browser language
+        detectBrowserLanguage();
     }
 }
 
-// Run when page loads
 loadSavedLanguage();
 
 
@@ -77,47 +103,35 @@ loadSavedLanguage();
    DOWNLOAD BUTTON FUNCTIONALITY
    =========================== */
 
-// Get all download buttons
 const downloadButtons = document.querySelectorAll('.download-btn');
 
 downloadButtons.forEach(button => {
     button.addEventListener('click', (e) => {
-        // Find the parent bot card
         const botCard = e.target.closest('.bot-card');
-        
-        // Get the bot name from the h3 title
         const botName = botCard.querySelector('h3').textContent;
-        
-        // Get the image element
         const botImage = botCard.querySelector('.bot-image img');
         const imageSrc = botImage.getAttribute('src');
         
-        // Create a temporary link to download the image
         const link = document.createElement('a');
         link.href = imageSrc;
-        link.download = `${botName}.png`; // Sets download filename
+        link.download = `${botName}.png`;
         document.body.appendChild(link);
-        link.click(); // Triggers download
-        document.body.removeChild(link); // Clean up
+        link.click();
+        document.body.removeChild(link);
         
-        // Optional: Show feedback message
         showDownloadMessage(botName);
     });
 });
 
-// Function to show download confirmation
 function showDownloadMessage(botName) {
-    // Create message element
     const message = document.createElement('div');
     message.className = 'download-message';
     message.textContent = currentLang === 'en' 
         ? `Downloading ${botName}...` 
         : `Descargando ${botName}...`;
     
-    // Add to page
     document.body.appendChild(message);
     
-    // Remove after 3 seconds
     setTimeout(() => {
         message.classList.add('fade-out');
         setTimeout(() => {
@@ -128,25 +142,23 @@ function showDownloadMessage(botName) {
 
 
 /* ===========================
-   SMOOTH SCROLL ANIMATIONS
+   SCROLL ANIMATIONS
    =========================== */
 
-// Observe elements and add animation when they appear
 const observerOptions = {
-    threshold: 0.1, // Trigger when 10% of element is visible
-    rootMargin: '0px 0px -50px 0px' // Trigger slightly before element enters view
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
 };
 
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            entry.target.classList.add('fade-in-up'); // Add animation class
-            observer.unobserve(entry.target); // Stop observing once animated
+            entry.target.classList.add('fade-in-up');
+            observer.unobserve(entry.target);
         }
     });
 }, observerOptions);
 
-// Observe all bot cards and universe cards
 const animatedElements = document.querySelectorAll('.bot-card, .universe-card');
 animatedElements.forEach(element => {
     observer.observe(element);
@@ -154,10 +166,9 @@ animatedElements.forEach(element => {
 
 
 /* ===========================
-   HELPER FUNCTIONS
+   SMOOTH SCROLLING
    =========================== */
 
-// Add smooth scrolling to anchor links (if you add navigation later)
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
         e.preventDefault();
