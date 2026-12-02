@@ -1,7 +1,20 @@
 /* ===========================
-   REMOVE OLD LANGUAGE TOGGLE CSS
-   DELETE THE .lang-toggle AND .lang-btn STYLES
+   RESET & BASE STYLES
    =========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Makes width/height calculations easier */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0a0a0a; /* Very dark background */
+    color: #e0e0e0; /* Light gray text */
+    line-height: 1.6;
+    overflow-x: hidden; /* Prevents horizontal scroll */
+}
 
 /* ===========================
    HAMBURGER MENU BUTTON
@@ -196,23 +209,7 @@
         left: -280px;
     }
 }
-/* ===========================
-   RESET & BASE STYLES
-   =========================== */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box; /* Makes width/height calculations easier */
-}
-
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: #0a0a0a; /* Very dark background */
-    color: #e0e0e0; /* Light gray text */
-    line-height: 1.6;
-    overflow-x: hidden; /* Prevents horizontal scroll */
-}
 /* ===========================
    CONTAINER (Centers content)
    =========================== */
