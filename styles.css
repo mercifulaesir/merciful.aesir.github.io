@@ -19,35 +19,80 @@ body {
 /* ===========================
    LANGUAGE TOGGLE
    =========================== */
-
-.lang-toggle {
-    position: fixed; /* Stays in place when scrolling */
-    top: 20px;
-    right: 20px;
-    z-index: 1000; /* Appears above everything */
-    display: flex;
-    gap: 10px;
+.menu-toggle {
+    background: rgba(108, 99, 255, 0.2);
+    border-left-color: #6c63ff;
+    padding-left: 40px;
 }
 
-.lang-btn {
-    background: rgba(255, 255, 255, 0.1); /* Semi-transparent white */
-    border: 2px solid rgba(255, 255, 255, 0.2);
-    color: #e0e0e0;
-    padding: 8px 16px;
-    cursor: pointer;
+.menu-links .divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 20px 30px;
+}
+
+/* Sidebar Footer (Language Selector) */
+.sidebar-footer {
+    padding: 20px 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: auto;
+}
+
+.lang-label {
+    color: #b0b0b0;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.lang-select {
+    width: 100%;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 5px;
-    font-weight: bold;
-    transition: all 0.3s ease; /* Smooth transition for hover effects */
+    color: #e0e0e0;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
 }
 
-.lang-btn:hover {
-    background: rgba(255, 255, 255, 0.2);
-    border-color: rgba(255, 255, 255, 0.4);
+.lang-select:hover {
+    background: rgba(255, 255, 255, 0.15);
 }
 
-.lang-btn.active {
-    background: #6c63ff; /* Purple accent color */
-    border-color: #6c63ff;
+.lang-select option {
+    background: #1a1a2e;
+    color: #e0e0e0;
+}
+
+/* Overlay (darkens background) */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.sidebar-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 280px;
+        left: -280px;
+    }
 }
 
 /* ===========================
