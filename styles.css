@@ -5,15 +5,15 @@
 * {
     margin: 0;
     padding: 0;
-    box-sizing: border-box; /* Makes width/height calculations easier */
+    box-sizing: border-box;
 }
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: #0a0a0a; /* Very dark background */
-    color: #e0e0e0; /* Light gray text */
+    background: #0a0a0a;
+    color: #e0e0e0;
     line-height: 1.6;
-    overflow-x: hidden; /* Prevents horizontal scroll */
+    overflow-x: hidden;
 }
 
 /* ===========================
@@ -52,7 +52,6 @@ body {
     transition: all 0.3s ease;
 }
 
-/* Animate to X when menu is open */
 .menu-toggle.active span:nth-child(1) {
     transform: rotate(45deg) translate(8px, 8px);
 }
@@ -72,18 +71,20 @@ body {
 .sidebar {
     position: fixed;
     top: 0;
-    left: -320px; /* Hidden off-screen */
+    left: -320px;
     width: 320px;
     height: 100vh;
     background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
     z-index: 1002;
     transition: left 0.3s ease;
     overflow-y: auto;
+    display: flex;
+    flex-direction: column;
     box-shadow: 5px 0 20px rgba(0, 0, 0, 0.5);
 }
 
 .sidebar.active {
-    left: 0; /* Slides in */
+    left: 0;
 }
 
 .sidebar-header {
@@ -180,7 +181,7 @@ body {
     color: #e0e0e0;
 }
 
-/* Overlay (darkens background) */
+/* Overlay */
 .sidebar-overlay {
     position: fixed;
     top: 0;
@@ -200,23 +201,12 @@ body {
 }
 
 /* ===========================
-   RESPONSIVE
-   =========================== */
-
-@media (max-width: 768px) {
-    .sidebar {
-        width: 280px;
-        left: -280px;
-    }
-}
-
-/* ===========================
-   CONTAINER (Centers content)
+   CONTAINER
    =========================== */
 
 .container {
-    max-width: 1200px; /* Content won't exceed this width */
-    margin: 0 auto; /* Centers the container */
+    max-width: 1200px;
+    margin: 0 auto;
     padding: 0 20px;
 }
 
@@ -225,12 +215,12 @@ body {
    =========================== */
 
 .hero {
-    min-height: 100vh; /* Full viewport height */
+    min-height: 100vh;
     display: flex;
-    align-items: center; /* Centers vertically */
-    justify-content: center; /* Centers horizontally */
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%); /* Subtle gradient */
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
     position: relative;
     overflow: hidden;
 }
@@ -243,15 +233,14 @@ body {
     letter-spacing: 5px;
 }
 
-/* Glitch Animation Effect */
 .glitch {
     position: relative;
-    animation: glitch-skew 3s infinite; /* Repeats animation every 3 seconds */
+    animation: glitch-skew 3s infinite;
 }
 
 .glitch::before,
 .glitch::after {
-    content: attr(data-text); /* Uses the data-text attribute value */
+    content: attr(data-text);
     position: absolute;
     top: 0;
     left: 0;
@@ -261,14 +250,14 @@ body {
 
 .glitch::before {
     left: 2px;
-    text-shadow: -2px 0 #ff00c1; /* Pink shadow */
-    clip: rect(44px, 450px, 56px, 0); /* Clips specific area */
+    text-shadow: -2px 0 #ff00c1;
+    clip: rect(44px, 450px, 56px, 0);
     animation: glitch-anim 5s infinite linear alternate-reverse;
 }
 
 .glitch::after {
     left: -2px;
-    text-shadow: -2px 0 #00fff9, 2px 2px #ff00c1; /* Cyan and pink shadows */
+    text-shadow: -2px 0 #00fff9, 2px 2px #ff00c1;
     animation: glitch-anim2 1s infinite linear alternate-reverse;
 }
 
@@ -301,7 +290,7 @@ body {
 
 .subtitle {
     font-size: 1.5rem;
-    color: #6c63ff; /* Purple accent */
+    color: #6c63ff;
     margin-bottom: 10px;
 }
 
@@ -329,7 +318,7 @@ body {
 }
 
 .universe-card {
-    background: rgba(255, 255, 255, 0.05); /* Subtle card background */
+    background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 10px;
     padding: 30px;
@@ -338,8 +327,8 @@ body {
 }
 
 .universe-card:hover {
-    transform: translateY(-5px); /* Lifts card on hover */
-    box-shadow: 0 10px 30px rgba(108, 99, 255, 0.3); /* Purple glow */
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(108, 99, 255, 0.3);
 }
 
 .universe-card h3 {
@@ -373,8 +362,8 @@ body {
 
 .bot-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsive grid */
-    gap: 30px; /* Space between cards */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
 }
 
 .bot-card {
@@ -387,7 +376,7 @@ body {
 }
 
 .bot-card:hover {
-    transform: scale(1.05); /* Slightly enlarges on hover */
+    transform: scale(1.05);
     box-shadow: 0 15px 40px rgba(108, 99, 255, 0.4);
 }
 
@@ -397,18 +386,18 @@ body {
     overflow: hidden;
     border-radius: 10px;
     margin-bottom: 20px;
-    background: rgba(0, 0, 0, 0.3); /* Placeholder background */
+    background: rgba(0, 0, 0, 0.3);
 }
 
 .bot-image img {
     width: 100%;
     height: 100%;
-    object-fit: cover; /* Maintains aspect ratio, fills container */
+    object-fit: cover;
     transition: transform 0.3s ease;
 }
 
 .bot-card:hover .bot-image img {
-    transform: scale(1.1); /* Zooms image on card hover */
+    transform: scale(1.1);
 }
 
 .bot-card h3 {
@@ -436,16 +425,21 @@ body {
 
 .download-btn:hover {
     background: #5a52d5;
-    transform: translateY(-2px); /* Lifts button slightly */
+    transform: translateY(-2px);
 }
 
 /* ===========================
-   RESPONSIVE DESIGN (Mobile)
+   RESPONSIVE DESIGN
    =========================== */
 
 @media (max-width: 768px) {
+    .sidebar {
+        width: 280px;
+        left: -280px;
+    }
+
     .hero h1 {
-        font-size: 3rem; /* Smaller title on mobile */
+        font-size: 3rem;
     }
     
     .subtitle {
@@ -457,6 +451,6 @@ body {
     }
     
     .bot-grid {
-        grid-template-columns: 1fr; /* Single column on mobile */
+        grid-template-columns: 1fr;
     }
 }
